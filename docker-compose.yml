@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build: .
+    container_name: pytest-runner
+    environment:
+      - ENV=dev
+      - LOG_LEVEL=INFO
+    volumes:
+      - .:/app
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./logs:/app/logs
+    depends_on:
+      - postgres
+      - api-server
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: test-db
+    environment:
+      - POSTGRES_USER=testuser
+      - POSTGRES_PASSWORD=testpass
+      - POSTGRES_DB=test_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api-server:
+    image: mockserver/mockserver:latest
+    container_name: mock-api
+    ports:
+      - "1080:1080"
+    environment:
+      - MOCKSERVER_PROPERTY_FILE=/config/mockserver-init.properties
+      - MOCKSERVER_INITIALIZATION_JSON_PATH=/config/mockserver-init.json
+
+volumes:
+  postgres_data:

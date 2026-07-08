@@ -1,0 +1,16 @@
+environment: qa
+log_level: INFO
+timeout: 30
+
+api:
+  base_url: https://qa-api.example.com
+  timeout: 30
+
+database:
+  host: qa-db.example.com
+  port: 5432
+  name: qa_db
+
+browser:
+  headless: true
+  implicit_wait: 10

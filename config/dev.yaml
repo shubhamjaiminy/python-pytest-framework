@@ -1,0 +1,16 @@
+environment: development
+log_level: DEBUG
+timeout: 30
+
+api:
+  base_url: http://localhost:8000
+  timeout: 30
+
+database:
+  host: localhost
+  port: 5432
+  name: test_db
+
+browser:
+  headless: false
+  implicit_wait: 10

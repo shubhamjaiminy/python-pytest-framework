@@ -1,0 +1,16 @@
+environment: staging
+log_level: INFO
+timeout: 30
+
+api:
+  base_url: https://staging-api.example.com
+  timeout: 30
+
+database:
+  host: staging-db.example.com
+  port: 5432
+  name: staging_db
+
+browser:
+  headless: true
+  implicit_wait: 10

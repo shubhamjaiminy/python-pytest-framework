@@ -1,0 +1,16 @@
+environment: production
+log_level: WARNING
+timeout: 45
+
+api:
+  base_url: https://api.example.com
+  timeout: 45
+
+database:
+  host: prod-db.example.com
+  port: 5432
+  name: production_db
+
+browser:
+  headless: true
+  implicit_wait: 15
